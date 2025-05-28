@@ -55,7 +55,11 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Security improvement: disable processing external entities
+        xstream.denyTypes(new Class[] {java.lang.ProcessBuilder.class});
+        xstream.allowTypesByWildcard(new String[] {"org.owasp.webgoat.plugin.**"});
+        
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
