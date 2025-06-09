@@ -47,18 +47,18 @@ public class Assignment6 extends AssignmentEndpoint {
             Connection connection = DatabaseUtilities.getConnection(webSession);
             checkDatabase(connection);
 
-            String checkUserQuery = "select userid from " + USERS_TABLE_NAME + " where userid = '" + username_reg + "'";
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery(checkUserQuery);
+            PreparedStatement preparedStatement = connection.prepareStatement("select userid from " + USERS_TABLE_NAME + " where userid = ?");
+            preparedStatement.setString(1, username_reg);
+            ResultSet resultSet = preparedStatement.executeQuery();
 
             if (resultSet.next()) {
                 attackResult = failed().feedback("user.exists").feedbackArgs(username_reg).build();
             } else {
-                PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO " + USERS_TABLE_NAME + " VALUES (?, ?, ?)");
-                preparedStatement.setString(1, username_reg);
-                preparedStatement.setString(2, email_reg);
-                preparedStatement.setString(3, password_reg);
-                preparedStatement.execute();
+                PreparedStatement insertStatement = connection.prepareStatement("INSERT INTO " + USERS_TABLE_NAME + " VALUES (?, ?, ?)");
+                insertStatement.setString(1, username_reg);
+                insertStatement.setString(2, email_reg);
+                insertStatement.setString(3, password_reg);
+                insertStatement.execute();
                 attackResult = success().feedback("user.created").feedbackArgs(username_reg).build();
             }
         }
