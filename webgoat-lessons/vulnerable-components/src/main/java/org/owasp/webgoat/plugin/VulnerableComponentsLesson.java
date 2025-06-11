@@ -55,7 +55,12 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Setup proper security configuration
+        XStream.setupDefaultSecurity(xstream);
+        // Allow only the Contact class
+        xstream.allowTypes(new Class[]{Contact.class});
+        // Process annotations for Contact class
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
