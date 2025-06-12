@@ -1,6 +1,7 @@
 
 package org.owasp.webgoat.plugin.introduction;
 
+import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.assignments.AssignmentHints;
 import org.owasp.webgoat.assignments.AssignmentPath;
@@ -47,6 +48,7 @@ import java.sql.*;
  */
 @AssignmentPath("/SqlInjection/attack5a")
 @AssignmentHints(value = {"SqlStringInjectionHint1", "SqlStringInjectionHint2", "SqlStringInjectionHint3", "SqlStringInjectionHint4"})
+@Slf4j
 public class SqlInjectionLesson5a extends AssignmentEndpoint {
 
     @RequestMapping(method = RequestMethod.POST)
@@ -84,10 +86,11 @@ public class SqlInjectionLesson5a extends AssignmentEndpoint {
 
                 }
             } catch (SQLException sqle) {
-
+                log.error("SQL exception during query execution", sqle);
                 return trackProgress(failed().output(sqle.getMessage()).build());
             }
         } catch (Exception e) {
+            log.error("Exception during query execution", e);
             return trackProgress(failed().output(this.getClass().getName() + " : " + e.getMessage()).build());
         }
     }

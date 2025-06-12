@@ -3,6 +3,7 @@ package org.owasp.webgoat.plugin;
 import com.google.common.base.Charsets;
 import com.google.common.io.Files;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.assignments.AssignmentPath;
 import org.owasp.webgoat.assignments.AttackResult;
@@ -49,6 +50,7 @@ import static org.apache.commons.lang3.RandomStringUtils.randomAlphabetic;
  * @since November 18, 2016
  */
 @AssignmentPath("xxe/blind")
+@Slf4j
 public class BlindSendFileAssignment extends AssignmentEndpoint {
 
     static final String CONTENTS = "WebGoat 8.0 rocks... (" + randomAlphabetic(10) + ")";
@@ -79,6 +81,7 @@ public class BlindSendFileAssignment extends AssignmentEndpoint {
             Comment comment = comments.parseXml(commentStr);
             comments.addComment(comment, false);
         } catch (Exception e) {
+            log.error("Error parsing XML comment", e);
             return trackProgress(failed().output(e.toString()).build());
         }
         return trackProgress(failed().build());

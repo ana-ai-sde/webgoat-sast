@@ -1,6 +1,7 @@
 package org.owasp.webgoat.plugin;
 
 import com.sun.org.apache.xpath.internal.axes.HasPositionalPredChecker;
+import lombok.extern.slf4j.Slf4j;
 import org.owasp.webgoat.assignments.Endpoint;
 import org.owasp.webgoat.session.DatabaseUtilities;
 import org.owasp.webgoat.session.UserSessionData;
@@ -17,6 +18,7 @@ import java.util.Map;
 
 import static javax.swing.UIManager.getString;
 
+@Slf4j
 public class Users extends Endpoint{
 
     @Autowired
@@ -59,7 +61,7 @@ public class Users extends Endpoint{
 
                 }
             } catch (SQLException sqle) {
-                sqle.printStackTrace();
+                log.error("SQL exception in getUsers", sqle);
                 HashMap<String,String> errMap = new HashMap() {{
                     put("err",sqle.getErrorCode() + "::" + sqle.getMessage());
                 }};
@@ -68,11 +70,10 @@ public class Users extends Endpoint{
                     put(0,errMap);
                 }};
             } catch (Exception e) {
-                e.printStackTrace();
+                log.error("Exception in getUsers", e);
                 HashMap<String,String> errMap = new HashMap() {{
                     put("err",e.getMessage() + "::" + e.getCause());
                 }};
-                e.printStackTrace();
                 return new HashMap<Integer,HashMap>() {{
                     put(0,errMap);
                 }};
@@ -84,16 +85,15 @@ public class Users extends Endpoint{
                         connection.close();
                     }
                 } catch (SQLException sqle) {
-                    sqle.printStackTrace();
+                    log.error("SQL exception closing connection", sqle);
                 }
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Exception in getUsers", e);
             HashMap<String,String> errMap = new HashMap() {{
                 put("err",e.getMessage() + "::" + e.getCause());
             }};
-            e.printStackTrace();
             return new HashMap<Integer,HashMap>() {{
                 put(0,errMap);
             }};
