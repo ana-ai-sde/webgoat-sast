@@ -98,13 +98,12 @@ public class Assignment9 extends AssignmentEndpoint {
      */
     private void fakeClickingLinkEmail(String cookie, String host, String resetLink) {
         try {
-
             HttpHeaders httpHeaders = new HttpHeaders();
             httpHeaders.put(HttpHeaders.COOKIE, Lists.newArrayList("JSESSIONID=" + cookie));
             HttpEntity httpEntity = new HttpEntity(httpHeaders);
             new RestTemplate().exchange(String.format("http://%s/challenge/9/reset-password/%s", host, resetLink), HttpMethod.GET, httpEntity, Void.class);
         } catch (Exception e) {
-            //don't care
+            log.warn("Error while sending fake click link email", e);
         }
     }
 
