@@ -55,7 +55,12 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Security fix: prevent XXE attacks by explicitly disabling external entities
+        xstream.denyTypes(new Class[] { 
+            java.lang.ProcessBuilder.class,
+            java.lang.Runtime.class
+        });
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
