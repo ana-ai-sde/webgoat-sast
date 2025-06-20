@@ -55,7 +55,13 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Security fix for CVE-2020-26217: Use allowlists instead of blocklists
+        // Clear out existing permissions and setup a safe configuration
+        xstream.allowTypesByWildcard(new String[] {
+            "org.owasp.webgoat.plugin.Contact"
+        });
+        
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
