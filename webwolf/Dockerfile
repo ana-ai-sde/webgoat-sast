@@ -4,7 +4,7 @@ ARG webwolf_version=8.0-SNAPSHOT
 
 RUN useradd --home-dir /home/webwolf --create-home -U webwolf
 
-RUN apt-get update; apt-get install curl -y
+RUN apt-get update && apt-get install --no-install-recommends curl -y && rm -rf /var/lib/apt/lists/*
 
 COPY start.sh /home/webwolf/start.sh
 RUN chmod +x /home/webwolf/start.sh
