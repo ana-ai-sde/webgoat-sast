@@ -54,8 +54,12 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 
 		
         XStream xstream = new XStream(new DomDriver());
+        // Initialize XStream security framework
+        XStream.setupDefaultSecurity(xstream);
+        // Allow only the Contact class to be deserialized
+        xstream.allowTypes(new Class[]{Contact.class});
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
