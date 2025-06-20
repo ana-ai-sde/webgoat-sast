@@ -4,7 +4,7 @@ ARG webgoat_version=8.0-SNAPSHOT
 
 RUN useradd --home-dir /home/webgoat --create-home -U webgoat
 
-RUN apt-get update; apt-get install curl -y
+RUN apt-get update && apt-get install --no-install-recommends curl -y && rm -rf /var/lib/apt/lists/*
 
 COPY start.sh /home/webgoat/start.sh
 RUN chmod +x /home/webgoat/start.sh
