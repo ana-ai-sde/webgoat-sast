@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Use Spring Boot default configuration -->
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+    
+    <!-- Disable JaninoEventEvaluator to prevent CVE-2024-12798 -->
+    <property name="logback.enableJanino" value="false"/>
+    
+    <logger name="org.owasp.webwolf" level="INFO"/>
+    <logger name="org.springframework" level="INFO"/>
+    <logger name="org.springframework.boot.web.embedded" level="INFO"/>
+    
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
