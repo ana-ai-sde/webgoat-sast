@@ -55,7 +55,12 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Security fix for CVE-2016-3674: Disable processing of external entities
+        XStream.setupDefaultSecurity(xstream);
+        
+        // Allow only the Contact class to be processed
+        xstream.allowTypes(new Class[]{Contact.class});
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
