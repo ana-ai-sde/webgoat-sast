@@ -55,7 +55,11 @@ public class VulnerableComponentsLesson extends AssignmentEndpoint {
 		
         XStream xstream = new XStream(new DomDriver());
         xstream.setClassLoader(Contact.class.getClassLoader());
-
+        
+        // Add security configuration to prevent CVE-2017-7957 and similar vulnerabilities
+        xstream.denyTypes(new String[]{"void"});
+        xstream.denyTypesByWildcard(new String[]{"java.lang.ProcessBuilder"});
+        
         xstream.processAnnotations(Contact.class);
 //        xstream.registerConverter(new ContactConverter());
 //        xstream.registerConverter(new CatchAllConverter(), XStream.PRIORITY_VERY_LOW);
