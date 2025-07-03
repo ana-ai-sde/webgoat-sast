@@ -1,0 +1,7 @@
+{
+  "Step 1": "Initializing security fix process",
+  "Step 2": "Cloning repository.....",
+  "Step 3": "Cloning repository successfull.....",
+  "Step 4": "Running Analysis...",
+  "Step 5": "Analyzing repository structure and locating Dockerfile"
+}
